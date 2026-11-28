@@ -9,11 +9,15 @@ import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { Route } from "../routes/index";
 
 const Page = Route.options.component!;
-const analyticsWindow = window as Window & { dataLayer?: unknown[] };
+const analyticsWindow = window as Window & {
+  dataLayer?: unknown[];
+  gtag?: (...args: unknown[]) => void;
+};
 const scrollIntoView = vi.fn();
 
 beforeEach(() => {
   delete analyticsWindow.dataLayer;
+  delete analyticsWindow.gtag;
   vi.stubGlobal(
     "matchMedia",
     vi.fn(() => ({ matches: true })),
@@ -27,6 +31,7 @@ afterEach(() => {
   vi.unstubAllGlobals();
   vi.useRealTimers();
   delete analyticsWindow.dataLayer;
+  delete analyticsWindow.gtag;
 });
 
 describe("coming-soon click analytics", () => {
@@ -88,7 +93,8 @@ describe("coming-soon click analytics", () => {
     expect(ownerRegistration).toHaveAttribute("rel", "noopener noreferrer");
     fireEvent.click(ownerRegistration);
 
-    const events = analyticsWindow.dataLayer as Array<Record<string, unknown>>;
+    const queued = analyticsWindow.dataLayer as Array<Record<string, unknown>>;
+    const events = queued.filter((entry) => typeof entry["event"] === "string");
     expect(events[0]).toBe(existingEvent);
     expect(events.slice(1).map((event) => event["button_id"])).toEqual([
       "header_home",
@@ -125,6 +131,45 @@ describe("coming-soon click analytics", () => {
       space_category: null,
       link_url: "https://forms.gle/HqGGHxxKUjVxbHjJA",
     });
+    const googleEvents = queued.filter((entry) => entry["0"] === "event");
+    expect(googleEvents).toHaveLength(1);
+    expect(Array.from(googleEvents[0] as unknown as IArguments)).toEqual([
+      "event",
+      "owner_interest_click",
+      expect.objectContaining({
+        send_to: "G-HGQEH44NEZ",
+        button_id: "share_space",
+        button_location: "property_owner",
+        link_url: "https://forms.gle/HqGGHxxKUjVxbHjJA",
+      }),
+    ]);
+  });
+
+  it("sends owner clicks through the existing Google tag once per activation", () => {
+    const gtag = vi.fn();
+    analyticsWindow.gtag = gtag;
+    render(<Page />);
+
+    fireEvent.click(screen.getByRole("link", { name: "For property owners" }));
+    expect(gtag).not.toHaveBeenCalled();
+
+    fireEvent.click(
+      screen
+        .getByRole("link", {
+          name: "Register your interest as an owner (opens in a new tab)",
+        })
+        .querySelector("svg")!,
+    );
+    expect(gtag).toHaveBeenCalledTimes(1);
+    expect(gtag).toHaveBeenCalledWith(
+      "event",
+      "owner_interest_click",
+      expect.objectContaining({
+        send_to: "G-HGQEH44NEZ",
+        button_id: "share_space",
+      }),
+    );
+    expect(analyticsWindow.gtag).toBe(gtag);
   });
 
   it("does not track automatic carousel changes and queues clicks before GTM loads", () => {

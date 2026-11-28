@@ -5,7 +5,7 @@ import { a as House, c as Check, d as BadgeCheck, f as ArrowUpRight, i as MapPin
 import { t as Slot } from "../_libs/radix-ui__react-slot.mjs";
 import { n as clsx, t as cva } from "../_libs/class-variance-authority+clsx.mjs";
 import { t as twMerge } from "../_libs/tailwind-merge.mjs";
-//#region node_modules/.nitro/vite/services/ssr/assets/routes-DQg_LJzL.js
+//#region node_modules/.nitro/vite/services/ssr/assets/routes-BuVF-dxx.js
 var import_react = /* @__PURE__ */ __toESM(require_react());
 var import_jsx_runtime = require_jsx_runtime();
 function cn(...inputs) {
@@ -126,6 +126,7 @@ function LaunchCountdown() {
 		]
 	});
 }
+var ga4MeasurementId = "G-HGQEH44NEZ";
 /** Capture a single click, including clicks on icons and portaled dialog buttons. */
 function trackPageClick(event) {
 	if (typeof window === "undefined" || !(event.target instanceof Element)) return;
@@ -135,14 +136,26 @@ function trackPageClick(event) {
 	const label = (control.getAttribute("aria-label") || control.textContent || "").replace(/\s+/g, " ").trim();
 	const analyticsWindow = window;
 	analyticsWindow.dataLayer = analyticsWindow.dataLayer || [];
-	analyticsWindow.dataLayer.push({
-		event: "button_click",
+	const parameters = {
 		button_id: control.dataset["analyticsId"] || label.toLowerCase().replace(/[^a-z0-9]+/g, "_"),
 		button_text: label,
 		button_location: section?.dataset["analyticsSection"] || "page",
 		space_category: control.dataset["spaceCategory"] || null,
 		link_url: control.getAttribute("href")
+	};
+	analyticsWindow.dataLayer.push({
+		event: "button_click",
+		...parameters
 	});
+	if (parameters.button_id === "share_space") {
+		analyticsWindow.gtag ||= function() {
+			analyticsWindow.dataLayer.push(arguments);
+		};
+		analyticsWindow.gtag("event", "owner_interest_click", {
+			...parameters,
+			send_to: ga4MeasurementId
+		});
+	}
 }
 var rentmyspace_logo_default = "/assets/rentmyspace-logo-BLH95kzt.png";
 var spaces = [
@@ -348,8 +361,7 @@ function Index() {
 										children: [
 											"Your space.",
 											/* @__PURE__ */ (0, import_jsx_runtime.jsx)("br", {}),
-											" ",
-											"Our next beginning."
+											" Our next beginning."
 										]
 									}),
 									/* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {

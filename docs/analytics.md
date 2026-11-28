@@ -28,9 +28,37 @@ values do not carry forward in GTM's data model.
 | Living / Work / Event cards               | `preview_live` / `preview_work` / `preview_celebrate`    |
 | Register your interest as an owner (hero) | `share_space`                                            |
 
-## Forward events to Google Analytics
+## Owner registration clicks in Google Analytics
 
-Code changes alone do not configure tags inside `GTM-PWBR26RB`.
+Clicking **Register your interest as an owner** also sends the dedicated GA4
+event `owner_interest_click` through the existing Google tag API, explicitly
+routed to `G-HGQEH44NEZ` (the GA4 destination currently published in
+`GTM-PWBR26RB`). No GTM Custom Event trigger or additional GA4 Event tag is needed
+for this dedicated event. The same button metadata is included as parameters.
+
+Clicks before the Google tag finishes loading are retained in its standard
+arguments queue. The header's **For property owners** shortcut only scrolls to
+the card and does not send `owner_interest_click`. A click records opening the
+form, not a completed Google Form submission.
+
+After deploying the site, click the owner registration button and look for
+`owner_interest_click` in GA4 **Realtime**. Standard event reports take longer to
+populate. To report this as a key event, mark `owner_interest_click` as a key
+event in GA4. Register button parameters as event-scoped custom dimensions if
+you want to use them in reports.
+
+Avoid adding another GTM tag that sends `owner_interest_click` for the same click;
+the page sends it directly. Consent settings and browser tracking blockers can
+affect collection. If the site's GA4 destination changes, update the measurement
+ID in `src/lib/analytics.ts`.
+
+Google reference: [Send GA4 events with the Google tag](https://developers.google.com/analytics/devguides/collection/ga4/events).
+
+## Forward generic button events to Google Analytics
+
+Other clicks still use the generic `button_click` data layer event. Forwarding
+that event requires the following GTM configuration. This is independent of the
+dedicated owner event above.
 
 1. In GTM, create a **Custom Event** trigger named `button_click`, matching the
    exact event name `button_click`.
