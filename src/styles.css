@@ -127,9 +127,25 @@ button, a { -webkit-tap-highlight-color: transparent; }
 .hero { position: relative; min-height: 620px; overflow: hidden; background: var(--image-ink); color: var(--image-text); }
 .hero-photo { position: absolute; width: 100%; height: 100%; object-fit: cover; inset: 0; animation: photo-in 1s ease-out both; }
 .hero::after { content: ""; position: absolute; inset: 0; background: var(--hero-shade); pointer-events: none; }
-.hero-content { position: relative; z-index: 1; max-width: 1440px; margin: auto; padding: 66px 5% 100px; }
+.hero-content { position: relative; z-index: 1; max-width: 1440px; margin: auto; padding: 48px 5% 110px; display: grid; grid-template-columns: minmax(0, 1fr) minmax(300px, 380px); align-items: center; gap: 7%; }
+.hero-intro { min-width: 0; }
+.launch-countdown { margin-top: 25px; }
+.countdown-heading { font-size: 11px; font-weight: 600; letter-spacing: 1.5px; text-transform: uppercase; margin-bottom: 12px; }
+.countdown-units { display: grid; grid-template-columns: repeat(4, minmax(0, 76px)); gap: 9px; }
+.countdown-unit { display: grid; justify-items: center; gap: 5px; padding: 11px 6px; border: 1px solid oklch(1 0 0 / 30%); border-radius: 6px; background: oklch(0.17 0.025 300 / 65%); }
+.countdown-value { font-family: var(--font-heading); font-size: 31px; font-weight: 650; line-height: 1.1; font-variant-numeric: tabular-nums; }
+.countdown-label { font-size: 9px; letter-spacing: 1px; text-transform: uppercase; }
+.countdown-date { font-size: 11px; line-height: 1.6; margin-top: 10px; color: oklch(0.94 0 0); }
+.countdown-date time { white-space: nowrap; }
+.owner-interest { padding: 30px; border-radius: 12px; background: var(--background); color: var(--foreground); border: 1px solid var(--border); box-shadow: 0 18px 50px oklch(0.1 0 0 / 18%); scroll-margin-top: 25px; }
+.owner-icon { display: inline-flex; align-items: center; justify-content: center; width: 49px; height: 49px; background: var(--accent); border-radius: 12px; color: var(--primary); margin-bottom: 23px; }
+.owner-interest .section-label { font-size: 10px; letter-spacing: 1.5px; margin-bottom: 12px; }
+.owner-interest h2 { font-family: var(--font-heading); font-size: 30px; line-height: 1.3; font-weight: 650; }
+.owner-interest-copy { margin: 17px 0 24px; font-size: 13px; line-height: 1.85; color: var(--muted-foreground); }
+.owner-interest .brand-button { width: 100%; min-height: 48px; height: auto; padding: 12px 14px; white-space: normal; text-align: center; line-height: 1.5; }
+.owner-form-note { margin-top: 12px; font-size: 10px; text-align: center; line-height: 1.6; color: var(--muted-foreground); }
 .eyebrow { font-size: 11px; font-weight: 600; letter-spacing: 2px; display: flex; align-items: center; gap: 9px; }
-.hero h1 { font-family: var(--font-heading); font-size: 76px; line-height: 1.13; font-weight: 650; margin: 26px 0 21px; letter-spacing: 0; }
+.hero h1 { font-family: var(--font-heading); font-size: clamp(48px, 5.3vw, 76px); line-height: 1.13; font-weight: 650; margin: 26px 0 21px; letter-spacing: 0; }
 .hero h1 span { color: var(--image-text); }
 .hero-description { max-width: 430px; font-size: 16px; line-height: 1.8; opacity: .85; }
 .hero-cta { margin-top: 29px; }
@@ -185,10 +201,6 @@ button, a { -webkit-tap-highlight-color: transparent; }
 .space-verified svg { width: 11px; height: 11px; }
 html.has-js .scroll-reveal { opacity: 0; transform: translateY(22px); transition: opacity .75s ease, transform .75s ease; }
 html.has-js .scroll-reveal.is-visible { opacity: 1; transform: none; }
-.bottom-banner { border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); background: var(--accent); }
-.bottom-inner { max-width: 1440px; margin: auto; padding: 30px 5%; display: flex; justify-content: space-between; align-items: center; gap: 25px; }
-.bottom-inner h2 { font-family: var(--font-heading); font-size: 21px; font-weight: 600; }
-.bottom-inner p { font-size: 12px; color: var(--muted-foreground); margin-top: 8px; }
 .footer { max-width: 1440px; margin: auto; padding: 27px 5%; display: flex; align-items: center; justify-content: space-between; font-size: 11px; color: var(--muted-foreground); gap: 20px; }
 .footer-brand { font-weight: 650; color: var(--brand-violet); font-size: 15px; }
 .reveal { animation: reveal .8s ease-out both; }
@@ -204,6 +216,15 @@ html.has-js .scroll-reveal.is-visible { opacity: 1; transform: none; }
 @keyframes photo-in { from { opacity: .3; transform: scale(1.035); } to { opacity: 1; transform: scale(1); } }
 @keyframes pulse { 50% { box-shadow: 0 0 0 6px color-mix(in oklch,var(--status) 5%,transparent); } }
 @media (min-width: 1600px) { .hero-content { padding-top: 85px; } .hero { min-height: 690px; } }
+@media (max-width: 900px) {
+  .hero-content { grid-template-columns: minmax(0, 1fr); gap: 32px; padding-top: 38px; }
+  .owner-interest { max-width: 540px; width: 100%; padding: 25px; }
+  .owner-icon { width: 40px; height: 40px; margin-bottom: 16px; }
+  .owner-interest h2 { font-size: 28px; }
+  .owner-interest h2 br { display: none; }
+  .owner-interest-copy { margin: 13px 0 20px; }
+  .scene-caption { display: none; }
+}
 @media (max-width: 700px) {
   .site-header { height: 83px; padding: 0 5%; }
   .brand-logo { width: 178px; height: 59px; }
@@ -211,7 +232,7 @@ html.has-js .scroll-reveal.is-visible { opacity: 1; transform: none; }
   .launch-status { display: none; }
   .header-right .brand-button { padding: 0 12px; font-size: 10px; height: 35px; }
   .hero { min-height: 575px; }
-  .hero-content { padding-top: 57px; padding-bottom: 100px; }
+  .hero-content { padding-top: 35px; padding-bottom: 100px; gap: 28px; }
   .hero h1 { font-size: 48px; margin-top: 24px; }
   .hero-description { font-size: 14px; max-width: 310px; }
   .hero-photo { object-position: 58% center; }
@@ -232,7 +253,6 @@ html.has-js .scroll-reveal.is-visible { opacity: 1; transform: none; }
   .trust-step { padding: 21px 19px 19px; }
   .step-index { font-size: 25px; right: 16px; top: 13px; }
   .hero-verified { font-size: 11px; padding: 8px 13px; }
-  .bottom-inner { align-items: flex-start; flex-direction: column; }
   .footer { flex-wrap: wrap; gap: 15px; }
   .footer > span:last-child { width: 100%; }
 }

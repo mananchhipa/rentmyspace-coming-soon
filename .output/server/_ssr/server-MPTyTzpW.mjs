@@ -1,11 +1,11 @@
 import "../_runtime.mjs";
-import { n as toResponse, t as H3Event } from "../_libs/h3-v2+rou3+srvx.mjs";
 import { n as require_react } from "../_libs/@radix-ui/react-compose-refs+[...].mjs";
-import { A as getScriptPreloadAttrs, B as isDangerousProtocol, D as toCrossJSONStream, E as toCrossJSONAsync, F as _getRenderedMatches, G as isNotFound, I as executeRewriteInput, L as invariant, M as resolveManifestAssetLink, N as resolveManifestCssLink, P as waitForReason, U as isRedirect, V as isPromise, W as rootRouteId, a as isSsrResponse, c as stripSsrResponseBody, i as disposeSsrResponse, j as getStylesheetHref, n as bindSsrResponseToRequest, o as normalizeSsrResponse, p as RouterProvider, r as defineHandlerCallback, s as replaceSsrResponse, t as renderRouterToStream, w as fromJSON } from "../_libs/@tanstack/react-router+[...].mjs";
-import { n as createServerHistory } from "../_libs/tanstack__history.mjs";
-import { a as defaultSerovalDeserializerPlugins, i as createRawStreamRPCPlugin, n as attachRouterServerSsrUtils, o as makeSerovalPlugin, r as getNormalizedURL, s as createSerializationAdapter, t as mergeHeaders } from "../_libs/@tanstack/router-core+[...].mjs";
-import { n as require_jsx_runtime } from "../_libs/radix-ui__react-context+react.mjs";
-import { t as createCsrfMiddleware } from "./createCsrfMiddleware-B2To0gPJ.mjs";
+import { a as RouterProvider, n as defineHandlerCallback, t as renderRouterToStream } from "../_libs/@tanstack/react-router+[...].mjs";
+import { t as createServerHistory } from "../_libs/tanstack__history.mjs";
+import { n as require_jsx_runtime } from "../_libs/react+tanstack__react-query.mjs";
+import { t as createCsrfMiddleware } from "./createCsrfMiddleware-BVdjmFDE.mjs";
+import { n as toResponse, t as H3Event } from "../_libs/h3-v2+rou3+srvx.mjs";
+import { C as waitForReason, D as isRedirect, E as invariant, O as rootRouteId, S as isPromise, T as executeRewriteInput, _ as getScriptPreloadAttrs, a as replaceSsrResponse, b as resolveManifestCssLink, c as getNormalizedURL, d as mergeHeaders, f as makeSerovalPlugin, g as createSerializationAdapter, h as toCrossJSONStream, i as normalizeSsrResponse, k as isNotFound, l as createRawStreamRPCPlugin, m as toCrossJSONAsync, n as disposeSsrResponse, o as stripSsrResponseBody, p as fromJSON, r as isSsrResponse, s as attachRouterServerSsrUtils, t as bindSsrResponseToRequest, u as defaultSerovalDeserializerPlugins, v as getStylesheetHref, w as _getRenderedMatches, x as isDangerousProtocol, y as resolveManifestAssetLink } from "../_libs/@tanstack/router-core+[...].mjs";
 import processModule from "node:process";
 import { AsyncLocalStorage } from "node:async_hooks";
 require_react();
@@ -99,7 +99,7 @@ var HEADERS = { TSS_SHELL: "X-TSS_SHELL" };
 * the dev styles URL for route-scoped CSS collection.
 */
 async function getStartManifest(matchedRoutes) {
-	const { tsrStartManifest } = await import("../_tanstack-start-manifest_v-FOG6TXqS.mjs");
+	const { tsrStartManifest } = await import("../_tanstack-start-manifest_v-B7ns0b_5.mjs");
 	const startManifest = tsrStartManifest();
 	let routes = startManifest.routes;
 	routes[rootRouteId];
@@ -135,7 +135,7 @@ var X_TSS_RAW_RESPONSE = "x-tss-raw";
 /** Content-Type for multiplexed framed responses (RawStream support) */
 var TSS_CONTENT_TYPE_FRAMED = "application/x-tss-framed";
 /** Largest payload accepted by one framed-protocol record. */
-var MAX_FRAME_PAYLOAD_SIZE = 16777216;
+var MAX_FRAME_PAYLOAD_SIZE = 16 * 1024 * 1024;
 /** Largest number of raw streams accepted in one framed response. */
 var MAX_FRAMED_STREAMS = 1024;
 /** Full Content-Type header value with version parameter */
@@ -399,7 +399,7 @@ var serovalPlugins = void 0;
 var FORM_DATA_CONTENT_TYPES = ["multipart/form-data", "application/x-www-form-urlencoded"];
 var MAX_PAYLOAD_SIZE = 1e6;
 var MAX_PENDING_SERIALIZATION_RECORDS = 1024;
-var MAX_PENDING_SERIALIZATION_BYTES = 33554432;
+var MAX_PENDING_SERIALIZATION_BYTES = 32 * 1024 * 1024;
 var textEncoder = new TextEncoder();
 function encodeSerializationRecord(value) {
 	return textEncoder.encode(JSON.stringify(value));
@@ -1261,9 +1261,9 @@ var getBaseManifest = getProdBaseManifest;
 var createEarlyHintsForRequest = createEarlyHintsCollector;
 async function loadEntries() {
 	const [routerEntry, startEntry, pluginAdapters] = await Promise.all([
-		import("./router-DyUgv4R5.mjs"),
-		import("./start-RKGGYzjZ.mjs"),
-		import("./empty-plugin-adapters-D9UWiqvJ.mjs")
+		import("./router-BCj1wPjB.mjs"),
+		import("./start-D5qe0u23.mjs"),
+		import("./empty-plugin-adapters-CirMI58a.mjs")
 	]);
 	return {
 		routerEntry,

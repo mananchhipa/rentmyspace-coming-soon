@@ -1,13 +1,12 @@
 import { n as __toESM } from "../_runtime.mjs";
 import { n as require_react } from "../_libs/@radix-ui/react-compose-refs+[...].mjs";
-import { _ as createFileRoute, b as useRouter, d as Scripts, f as HeadContent, g as lazyRouteComponent, h as Outlet, m as createRouter, v as createRootRouteWithContext, y as Link } from "../_libs/@tanstack/react-router+[...].mjs";
-import { n as require_jsx_runtime } from "../_libs/radix-ui__react-context+react.mjs";
-import { t as QueryClientProvider } from "../_libs/tanstack__react-query.mjs";
+import { c as lazyRouteComponent, d as Link, f as useRouter, i as HeadContent, l as createFileRoute, o as createRouter, r as Scripts, s as Outlet, u as createRootRouteWithContext } from "../_libs/@tanstack/react-router+[...].mjs";
+import { n as require_jsx_runtime, t as QueryClientProvider } from "../_libs/react+tanstack__react-query.mjs";
 import { t as QueryClient } from "../_libs/tanstack__query-core.mjs";
-//#region node_modules/.nitro/vite/services/ssr/assets/router-DyUgv4R5.js
+//#region node_modules/.nitro/vite/services/ssr/assets/router-BCj1wPjB.js
 var import_react = /* @__PURE__ */ __toESM(require_react());
 var import_jsx_runtime = require_jsx_runtime();
-var styles_default = "/assets/styles-C3UBVfZ4.css";
+var styles_default = "/assets/styles-Dlxnya7X.css";
 function reportLovableError(error, context = {}) {
 	if (typeof window === "undefined") return;
 	window.__lovableEvents?.captureException?.(error, {
@@ -181,7 +180,7 @@ function RootComponent() {
 		children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Outlet, {})
 	});
 }
-var $$splitComponentImporter = () => import("./routes-Dvn7bSv9.mjs");
+var $$splitComponentImporter = () => import("./routes-DQg_LJzL.mjs");
 var rootRouteChildren = { IndexRoute: createFileRoute("/")({
 	head: () => ({ meta: [
 		{ title: "RentMySpace — Great Spaces. Coming Soon." },
@@ -214,10 +213,9 @@ var rootRouteChildren = { IndexRoute: createFileRoute("/")({
 }) };
 var routeTree = Route$1._addFileChildren(rootRouteChildren)._addFileTypes();
 var getRouter = () => {
-	const queryClient = new QueryClient();
 	return createRouter({
 		routeTree,
-		context: { queryClient },
+		context: { queryClient: new QueryClient() },
 		scrollRestoration: true,
 		defaultPreloadStaleTime: 0
 	});

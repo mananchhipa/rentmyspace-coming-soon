@@ -1,6 +1,6 @@
 import { n as __toESM, t as __commonJSMin } from "../../_runtime.mjs";
 import processModule from "node:process";
-//#region node_modules/react/cjs/react.production.js
+//#region node_modules/.pnpm/react@19.3.1/node_modules/react/cjs/react.production.js
 /**
 * @license React
 * react.production.js
@@ -384,15 +384,15 @@ var require_react_production = /* @__PURE__ */ __commonJSMin(((exports) => {
 	exports.useTransition = function() {
 		return ReactSharedInternals.H.useTransition();
 	};
-	exports.version = "19.3.0";
+	exports.version = "19.3.1";
 }));
 //#endregion
-//#region node_modules/react/index.js
+//#region node_modules/.pnpm/react@19.3.1/node_modules/react/index.js
 var require_react = /* @__PURE__ */ __commonJSMin(((exports, module) => {
 	module.exports = require_react_production();
 }));
 //#endregion
-//#region node_modules/@radix-ui/react-compose-refs/dist/index.mjs
+//#region node_modules/.pnpm/@radix-ui+react-compose-ref_b3d765b39c685001f44067d66c248108/node_modules/@radix-ui/react-compose-refs/dist/index.mjs
 var import_react = /* @__PURE__ */ __toESM(require_react(), 1);
 var __defProp = Object.defineProperty;
 var __name = (target, value) => __defProp(target, "name", {
